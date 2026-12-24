@@ -1,0 +1,4 @@
+#pragma once
+/* copy to wifi_creds.h (ignored by git) */
+#define WIFI_SSID "your network"
+#define WIFI_PASS "your password"
