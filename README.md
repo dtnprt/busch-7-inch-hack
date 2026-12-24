@@ -4,9 +4,11 @@ Root shell, network and custom software on the 7 inch Busch-Jaeger / ABB Welcome
 
 https://github.com/dtnprt/busch-7-inch-hack
 
+![Doom on the panel](https://raw.githubusercontent.com/dtnprt/busch-7-inch-hack/main/images/doom.jpg)
+
 ## But why?
 
-The panel hangs on the wall next to the front door, has a nice 7 inch touch screen, a camera picture from the door, a microphone and a speaker. And it is completely isolated: no Wi-Fi, no Ethernet, only the two-wire bus. Inside is a small Linux computer that would like to do more.
+The panel hangs on the wall next to the front door, has a nice 7 inch touch screen, a camera picture from the door, a microphone and a speaker. And it is completely isolated: no Wi-Fi, no Ethernet, only the two-wire bus. Inside is a small Linux computer that would like to do more. And yes, it runs Doom.
 
 ## Good to know first
 
@@ -23,6 +25,8 @@ The panel hangs on the wall next to the front door, has a nice 7 inch touch scre
  * ADV7180 video decoder: the door camera is an analogue signal on the bus
  * CX20707 audio codec with a class D amplifier
  * STM32F100 with an ABB transceiver for free@home, on its own small board
+
+![CPU module and main board](https://raw.githubusercontent.com/dtnprt/busch-7-inch-hack/main/images/cpu-module.jpg)
 
 More about boards, connectors and device files: [docs/hardware.md](https://github.com/dtnprt/busch-7-inch-hack/blob/main/docs/hardware.md)
 
@@ -53,7 +57,7 @@ What you have to know:
 
 ## Step 2: Network via USB
 
-The kernel has an `eth0`, but there is no Ethernet chip on the board. What does exist is USB: the controller of the DM365 runs in host mode and is loaded by the stock firmware. There is just no connector. The signals are on test points on the main board, in the lower test point field near TVS2:
+The kernel has an `eth0`, but there is no Ethernet chip on the board. What does exist is USB: the controller of the DM365 runs in host mode and is loaded by the stock firmware. There is just no connector. The signals are on test points on the CPU module, in the lower left test point field:
 
 ```
 TP65   VBUS (+5V)
@@ -62,7 +66,9 @@ TP68   D-
 TP51   GND
 ```
 
-Measure before you solder. If nothing shows up in `dmesg`, swap D+ and D-. I had them the wrong way round at first.
+![USB test points on the CPU module](https://raw.githubusercontent.com/dtnprt/busch-7-inch-hack/main/images/usb-test-points.jpg)
+
+Measure before you solder, and read the labels twice: TP65 (next to TP54) and TP66 (next to TP51) look almost the same. If nothing shows up in `dmesg`, swap D+ and D-. I had them the wrong way round at first.
 
 An ESP32-S3 board connected there acts as a USB network card (CDC-ECM) and passes the frames on to the Wi-Fi. It gets its power from the panel. The panel uses the MAC address of the ESP, so the access point sees only one device.
 
@@ -122,7 +128,11 @@ The simplest way to listen is a small `LD_PRELOAD` library that wraps `read()` a
 
 ## Images
 
-Pictures of the inside and the wiring will follow.
+Before the network worked, a small status screen drawn straight into the framebuffer was the best debugging tool:
+
+![Status screen on the panel](https://raw.githubusercontent.com/dtnprt/busch-7-inch-hack/main/images/status-screen.jpg)
+
+Pictures of the wiring will follow.
 
 ## License
 

@@ -22,6 +22,10 @@ Model `ASI10-HA`, seen on two devices. Everything here was read from the boards 
 
 ## Test points
 
+All of them are on the CPU module.
+
+![USB test points](../images/usb-test-points.jpg)
+
 | Test point | Signal |
 |---|---|
 | TP65 | USB VBUS, 5 V |
