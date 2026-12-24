@@ -28,11 +28,11 @@ All of them are on the CPU module.
 
 | Test point | Signal |
 |---|---|
-| TP65 | USB VBUS, 5 V |
 | TP67 | USB D+ |
 | TP68 | USB D- |
 | TP51 | GND |
-| TP15, TP16 | 5 V |
+| TP15, TP16 | 5 V, use one of these to power a USB device |
+| TP65 or TP66 (the labels look alike) | also measured as 5 V, but it breaks down under load |
 | TP19 / TP18 / TP17 | 3.3 V / 1.8 V / 1.2 V |
 | TP53, TP55, TP56, TP64 | GND |
 

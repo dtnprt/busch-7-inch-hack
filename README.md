@@ -57,18 +57,18 @@ What you have to know:
 
 ## Step 2: Network via USB
 
-The kernel has an `eth0`, but there is no Ethernet chip on the board. What does exist is USB: the controller of the DM365 runs in host mode and is loaded by the stock firmware. There is just no connector. The signals are on test points on the CPU module, in the lower left test point field:
+The kernel has an `eth0`, but there is no Ethernet chip on the board. What does exist is USB: the controller of the DM365 runs in host mode and is loaded by the stock firmware. There is just no connector. The signals are on test points on the CPU module, in the lower test point fields:
 
 ```
-TP65   VBUS (+5V)
-TP67   D+
-TP68   D-
-TP51   GND
+TP15 or TP16   VBUS (+5V)
+TP67           D+
+TP68           D-
+TP51           GND
 ```
 
 ![USB test points on the CPU module](https://raw.githubusercontent.com/dtnprt/busch-7-inch-hack/main/images/usb-test-points.jpg)
 
-Measure before you solder, and read the labels twice: TP65 (next to TP54) and TP66 (next to TP51) look almost the same. If nothing shows up in `dmesg`, swap D+ and D-. I had them the wrong way round at first.
+Measure before you solder. There is another 5 V point in the left field, but its voltage collapsed under load. Take TP15 or TP16 for the power. If nothing shows up in `dmesg`, swap D+ and D-. I had them the wrong way round at first.
 
 An ESP32-S3 board connected there acts as a USB network card (CDC-ECM) and passes the frames on to the Wi-Fi. It gets its power from the panel. The panel uses the MAC address of the ESP, so the access point sees only one device.
 
