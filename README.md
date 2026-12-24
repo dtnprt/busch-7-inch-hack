@@ -138,4 +138,4 @@ Pictures of the wiring will follow.
 
 Public domain ([Unlicense](https://github.com/dtnprt/busch-7-inch-hack/blob/main/LICENSE)), with two exceptions: `tinyusb_net.c` and `tinyusb_net.h` are adapted from Espressif (Apache 2.0), and `kernel/build-fixes.patch` belongs to the Linux kernel (GPL 2.0). There is no firmware and no other file from the manufacturer in this repository. All names and trademarks belong to their owners.
 
-[![datenpir.at](https://raw.githubusercontent.com/dtnprt/busch-7-inch-hack/main/images/datenpirat-monokai.png)](https://datenpir.at)
+[![datenpir.at](https://raw.githubusercontent.com/dtnprt/busch-7-inch-hack/main/images/datenpirat-emblem.png)](https://datenpir.at)
